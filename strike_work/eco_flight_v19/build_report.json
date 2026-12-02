@@ -1,0 +1,10 @@
+{
+  "sha256": "7d700d65fe6e442e315136e63fe9f1287f6291c7a4e94cf027c2e8337777dc3c",
+  "cards": {
+    "4": 1,
+    "6": 1
+  },
+  "ips_bytes": 175940,
+  "ips_sha256": "147192887a20e66c2a68251143bb7a7e56414bfcd01d27a4836dacbc31f51a7c",
+  "ips_roundtrip": true
+}
