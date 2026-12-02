@@ -1,0 +1,42 @@
+{
+  "17": {
+    "A": {
+      "video_frames": 240,
+      "flight_ticks": 240,
+      "inside_igloo_loop": 0,
+      "past_box": 0
+    },
+    "B": {
+      "video_frames": 240,
+      "flight_ticks": 240,
+      "inside_igloo_loop": 0,
+      "past_box": 0
+    },
+    "C": {
+      "video_frames": 240,
+      "flight_ticks": 73,
+      "inside_igloo_loop": 166,
+      "past_box": 166
+    }
+  },
+  "18": {
+    "A": {
+      "video_frames": 240,
+      "flight_ticks": 240,
+      "inside_igloo_loop": 0,
+      "past_box": 0
+    },
+    "B": {
+      "video_frames": 240,
+      "flight_ticks": 240,
+      "inside_igloo_loop": 0,
+      "past_box": 0
+    },
+    "C": {
+      "video_frames": 240,
+      "flight_ticks": 240,
+      "inside_igloo_loop": 0,
+      "past_box": 0
+    }
+  }
+}
