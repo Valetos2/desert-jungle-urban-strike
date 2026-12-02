@@ -1,0 +1,77 @@
+{
+  "sha256": "630bd65377d2ed8c03f89c390e1818d0a0809f999a764ffd29f67867119b0c51",
+  "convoy": [
+    {
+      "target": {
+        "index": 135,
+        "x": 2370,
+        "y": 700,
+        "record": 3690560,
+        "slot": 16773078
+      },
+      "civilian": {
+        "index": 136,
+        "x": 2466,
+        "y": 740,
+        "record": 3690624,
+        "slot": 16773036
+      },
+      "reward": {
+        "index": 134,
+        "x": 2370,
+        "y": 700,
+        "record": 3690496,
+        "slot": 16773120
+      }
+    },
+    {
+      "target": {
+        "index": 138,
+        "x": 3940,
+        "y": 1350,
+        "record": 3690752,
+        "slot": 16772952
+      },
+      "civilian": {
+        "index": 139,
+        "x": 4036,
+        "y": 1390,
+        "record": 3690816,
+        "slot": 16772910
+      },
+      "reward": {
+        "index": 137,
+        "x": 3940,
+        "y": 1350,
+        "record": 3690688,
+        "slot": 16772994
+      }
+    },
+    {
+      "target": {
+        "index": 141,
+        "x": 3500,
+        "y": 2180,
+        "record": 3690944,
+        "slot": 16772826
+      },
+      "civilian": {
+        "index": 142,
+        "x": 3596,
+        "y": 2220,
+        "record": 3691008,
+        "slot": 16772784
+      },
+      "reward": {
+        "index": 140,
+        "x": 3500,
+        "y": 2180,
+        "record": 3690880,
+        "slot": 16772868
+      }
+    }
+  ],
+  "ips_bytes": 177566,
+  "ips_sha256": "2e80112010155dc0e286cd0fc635ae5fd874bb26cfa31c98622d499f551b221b",
+  "ips_roundtrip": true
+}
