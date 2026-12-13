@@ -1,0 +1,63 @@
+{
+  "sha256": "1319cbcee889f097c4c439545586dc2025ed13404dc294fafd513f1debaec5d6",
+  "tiles": [
+    94,
+    113,
+    54,
+    40
+  ],
+  "ships": [
+    {
+      "dos": 48,
+      "x": 2500,
+      "y": 600,
+      "ship": 136,
+      "wreck": 143,
+      "reward": null
+    },
+    {
+      "dos": 49,
+      "x": 1290,
+      "y": 1420,
+      "ship": 135,
+      "wreck": 144,
+      "reward": 134
+    },
+    {
+      "dos": 50,
+      "x": 5104,
+      "y": 1290,
+      "ship": 139,
+      "wreck": 145,
+      "reward": null
+    },
+    {
+      "dos": 51,
+      "x": 2140,
+      "y": 2090,
+      "ship": 138,
+      "wreck": 146,
+      "reward": 137
+    },
+    {
+      "dos": 52,
+      "x": 3500,
+      "y": 2780,
+      "ship": 142,
+      "wreck": 147,
+      "reward": null
+    },
+    {
+      "dos": 53,
+      "x": 4602,
+      "y": 308,
+      "ship": 141,
+      "wreck": 148,
+      "reward": 140
+    }
+  ],
+  "dots": true,
+  "ips_bytes": 213705,
+  "ips_sha256": "f15ed699a599158bc84904705d3f2d13ec88c8542980b1d61b7f36c5e990dbc9",
+  "ips_roundtrip": true
+}
