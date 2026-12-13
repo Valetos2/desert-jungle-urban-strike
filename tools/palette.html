@@ -1,0 +1,115 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Палитра · Mega Drive</title>
+<style>
+*{box-sizing:border-box}body{background:#10141b;color:#eff3f9;margin:0 auto;padding:20px;max-width:1200px;font:15px/1.45 system-ui,sans-serif;--mint:#83ebc7}header,nav,.line,footer{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:space-between}h1{font-size:21px;margin:0}h2{font-size:16px;margin:0}small,p,summary{color:#acbbcc;font-size:13px}p{margin:8px 0}b{color:var(--mint)}section,details,.views>div{min-width:0}section,details{border:1px solid #303945;background:#191f29;border-radius:14px;padding:16px;margin:12px 0}button,select,.btn{font:inherit;font-size:13px;color:inherit;background:#283343;border:1px solid #425164;border-radius:7px;cursor:pointer;padding:7px 11px}button:hover:enabled,.btn:hover{border-color:var(--mint)}button:disabled{opacity:.42;cursor:not-allowed}.go{background:var(--mint);color:#082b24;font-weight:650}summary{cursor:pointer}main{display:grid;grid-template-columns:1.55fr 1fr;gap:12px}.views{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}.frame{background:repeating-conic-gradient(#394454 0 25%,#333d4b 0 50%) 0/24px 24px;display:grid;place-items:center;overflow:auto;max-height:590px;min-height:180px;border-radius:8px}canvas{image-rendering:pixelated;cursor:crosshair;max-width:none}#pairs{max-height:445px;overflow:auto;margin:9px 0}.pair{display:grid;grid-template-columns:32px 38px 1fr 26px 32px 40px;align-items:center;width:100%;margin:4px 0;gap:6px;font:14px monospace;text-align:left}.pair i{height:24px;border:1px solid #ffffff36;border-radius:4px}.active{outline:2px solid var(--mint);outline-offset:-2px;background:#1f3a3b}.pal{display:grid;grid-template-columns:repeat(16,1fr);gap:5px;margin:12px 0}.chip{padding:3px;font:13px monospace;background:#111720;position:relative}.chip i{display:block;height:30px;border-radius:4px;margin-bottom:3px}.chip:disabled{opacity:1;color:#ffab9d}.chip:disabled i{background-image:repeating-linear-gradient(135deg,#17192399 0 4px,transparent 4px 8px)}.chip:disabled:after{content:"×";position:absolute;top:8px;left:calc(50% - 10px);background:#201824;color:#ffb6a8;border-radius:20px;width:20px;font:bold 16px system-ui}.bad{color:#ffac96}#info{font:14px monospace}textarea{width:100%;background:#10141b;color:#cfecdf;padding:10px;height:120px}label{cursor:pointer}#note{color:var(--mint)}@media(max-width:850px){main{display:block}.pal{grid-template-columns:repeat(8,1fr)}body{padding:8px}section{padding:10px}.pair{margin:2px 0}}
+@media(min-width:851px){body{padding:10px 18px}section{padding:12px;margin:8px 0}.chip i{height:23px}.pal{margin:8px 0;gap:4px}.pair{padding:5px 9px}.views{margin:4px 0}}
+</style>
+<header><div><small>MEGA DRIVE　/　CRAM</small><h1 id="name">Таблица цветов</h1></div><nav><label class="btn">Открыть PNG или JSON<input hidden id="open" type="file" accept=".png,.json"></label><button id="save">Сохранить проект</button></nav></header>
+<main><section><div class="line"><h2>Сравнение</h2><nav><select id="zoom" aria-label="Масштаб"><option value="0">Вписать</option><option value="1">1×</option><option value="2">2×</option><option value="3">3×</option><option value="4">4×</option><option value="6">6×</option></select><select id="bg" aria-label="Фон"><option value="">Шахматка</option><option value="#dbdbdb">Снег</option><option value="#004949">Вода</option><option value="#14151a">Тёмный</option></select></nav></div>
+<div class="views"><div><p>Оригинал</p><div class="frame"><canvas id="src"></canvas></div></div><div><p>Результат</p><div class="frame"><canvas id="dst"></canvas></div></div></div>
+<div class="line"><label><input id="mark" type="checkbox"> Подсветить выбранные</label><label><input id="grid" type="checkbox"> Сетка 8×8</label><small id="pos"></small></div>
+</section>
+<section><div class="line"><h2>Исходный → новый</h2><nav><button id="undo">Отменить</button><button id="redo">Повторить</button></nav></div><p>Выбери пиксель на любой картинке или строку здесь. Затем нажми на цвет внизу.</p><div id="pairs"></div><div class="line"><select id="row" aria-label="Строка для подбора"><option value="0">Ряд 0</option><option value="1">Ряд 1</option><option value="2">Ряд 2</option><option value="3">Ряд 3</option></select><button id="auto">Подобрать весь ряд</button><button id="reset">Сброс</button></div><p id="status"></p></section></main>
+<section style="margin-top:0"><div class="line"><h2 id="target"></h2><span id="info"></span></div><div class="pal" id="pal"></div>
+<p id="locks"></p><footer><small id="note" role="status"></small><nav><button id="copy">Копировать таблицу</button><button id="export" class="go">Скачать таблицу JSON</button></nav></footer><textarea id="manual" hidden readonly></textarea></section>
+<details><summary>Другие проекты · палитра и ограничения</summary><p>Открой индексированный PNG без чересстрочной развёртки. Сохраняются номера даже у одинаковых RGB. Прозрачность берётся из PNG. Для другой игры замени ниже 64 слова CRAM ($0BGR, только чётные цифры), укажи запрещённые индексы в hex через пробел и нажми «Применить». Нулевые позиции каждого ряда всегда прозрачны. При смене палитры соответствия подбираются заново. Исходный профиль возвращается при перезагрузке.</p>
+<textarea id="words" spellcheck="false"></textarea><p>Дополнительные запреты</p><input id="ban" size="28"> <button id="apply">Применить</button>
+<p>В каждом тайле 8×8 допускается только один ряд. Красная рамка показывает конфликт. Чтобы сменить ряд сразу для всех цветов, используй подбор. Черновик можно сохранить даже с конфликтами. Сохранённый проект содержит изображение, таблица — только данные перекраски. Все операции локальные.</p></details>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),hex=(i,n=2)=>i.toString(16).toUpperCase().padStart(n,'0'),rgb=w=>[1,5,9].map(k=>Math.round((w>>k&7)*255/7)),css=c=>'rgb('+c.join(',')+')';
+const preset=/*PROFILE*/null;
+let P,A,T,used,sel,M,first,back=[],forward=[],errors=[],uid,raw;
+const locked=i=>i%16===0?'Прозрачность':P.bans[hex(i)]||'';
+function suggest(row){
+ let m={};
+ for(let i of used){let best=Infinity;
+ for(let j=row*16;j<row*16+16;j++){if(locked(j))continue;let d=T[j].reduce((a,v,k)=>a+(v-A[i][k])**2,0);if(d<best){best=d;m[i]=j}}
+ if(best===Infinity)throw Error('В ряду нет доступных цветов')}
+ return m
+}
+function start(p){
+ const {w,h,colors,words,bans,pixels}=p,valid=(i,n)=>Number.isInteger(i)&&i>=0&&i<n;
+ if(!valid(w,4097)||!valid(h,4097)||!w||!h||w*h>4194304||!Array.isArray(colors)||colors.length>256||!colors.every(c=>Array.isArray(c)&&c.length===3&&c.every(i=>valid(i,256)))||!Array.isArray(words)||words.length!==64||!words.every(i=>valid(i,4096)&&!(i&0x111))||!bans||typeof bans!=='object'||typeof p.name!=='string'||typeof p.label!=='string')throw Error('Неверные данные проекта');
+ let data=Uint8Array.from(atob(pixels),c=>c.charCodeAt(0));
+ if(data.length!==w*h||data.some(i=>i>=colors.length)||!Array.isArray(p.clear))throw Error('Повреждены индексы');
+ let ids=[...new Set(data)].filter(i=>!p.clear.includes(i)).sort((a,b)=>a-b);
+ if(!ids.length||words.every((_,j)=>!(j%16)||bans[hex(j)]))throw Error('Нет доступных цветов');
+ if(p.map&&ids.some(i=>!valid(p.map[i],64)||!(p.map[i]%16)||bans[hex(p.map[i])]))throw Error('Недопустимая замена');
+ P=p;raw=data;A=colors;T=words.map(rgb);used=ids;sel=ids[0];back=[];forward=[];
+ let r=Math.floor(words.findIndex((_,j)=>!locked(j))/16);$('row').value=r;first=p.initial||suggest(r);M={...(p.map||first)};
+ if(ids.some(i=>!valid(first[i],64)||locked(first[i])))M=first=suggest(r);
+ uid=2166136261;for(let v of data)uid=Math.imul(uid^v,16777619);uid=hex(uid>>>0,8);
+ $('name').textContent=p.name;$('target').textContent=p.label;$('words').value=words.map((v,i)=>'$'+hex(v,4)+(i%16===15?'\n':' ')).join('');$('ban').value=Object.keys(bans).join(' ');
+ $('locks').textContent='×  Прозрачность $00, $10, $20, $30. '+Object.entries(bans).map(([k,v])=>'$'+k+' — '+v).join(' · ');
+ for(let c of [$('src'),$('dst')]){c.width=w;c.height=h}
+ $('pal').replaceChildren();T.forEach((c,j)=>{let b=document.createElement('button');b.className='chip';b.disabled=!!locked(j);b.innerHTML='<i style="background-color:'+css(c)+'"></i>'+hex(j);b.title=describe(j);b.onmouseenter=()=>$('info').textContent=describe(j);b.onclick=()=>change({...M,[sel]:j});$('pal').append(b)});
+ fit();render()
+}
+function describe(j){return '$'+hex(j)+' · $'+hex(P.words[j],4)+' · '+(locked(j)||'RGB '+T[j].join(' '))}
+function fit(){if(!P)return;for(let c of [$('src'),$('dst')]){let f=c.parentElement,z=+$('zoom').value||Math.min((f.clientWidth-2)/P.w,Math.max(300,Math.min(465,innerHeight-486))/P.h,8);c.style.width=P.w*z+'px';c.style.height=P.h*z+'px';f.style.background=$('bg').value}}
+function change(m){if(used.every(i=>m[i]===M[i]))return;back.push(M);forward=[];M=m;render()}
+function draw(){
+ let {w,h,clear}=P,n=Math.ceil(w/8),rows=new Int8Array(n*Math.ceil(h/8)).fill(-1);
+ for(let id of ['src','dst']){
+ let ctx=$(id).getContext('2d'),im=ctx.createImageData(w,h);
+ raw.forEach((i,k)=>{if(clear.includes(i))return;let j=M[i],c=id==='src'?A[i]:T[j],at=4*k;im.data.set(c,at);im.data[at+3]=$('mark').checked&&sel!==i?40:255;
+ if(id==='dst'){let q=((k%w)>>3)+Math.floor(k/w/8)*n;rows[q]=rows[q]===-1||rows[q]===(j>>4)?j>>4:-2}});
+ ctx.putImageData(im,0,0);
+ if($('grid').checked){ctx.fillStyle='#ffdb6866';for(let x=0;x<w;x+=8)ctx.fillRect(x,0,1,h);for(let y=0;y<h;y+=8)ctx.fillRect(0,y,w,1)}
+ if(id==='dst'){errors=[];ctx.strokeStyle='#ff533f';rows.forEach((r,k)=>{if(r===-2){errors.push(k);ctx.strokeRect(k%n*8+.5,Math.floor(k/n)*8+.5,7,7)}})}
+ }}
+function render(){
+ draw();$('manual').hidden=true;$('note').textContent='';$('undo').disabled=!back.length;$('redo').disabled=!forward.length;
+ let list=$('pairs'),y=list.scrollTop;list.replaceChildren();let counts=new Uint32Array(256);raw.forEach(i=>counts[i]++);
+ used.forEach(i=>{let b=document.createElement('button'),j=M[i];b.className='pair'+(sel===i?' active':'');b.innerHTML='<i style="background:'+css(A[i])+'"></i>$'+hex(i)+'<small>'+counts[i]+' px</small>→<i style="background:'+css(T[j])+'"></i>$'+hex(j);b.onclick=()=>{sel=i;render()};b.title='RGB '+A[i].join(' ')+' → '+describe(j);list.append(b)});list.scrollTop=y;
+ [...$('pal').children].forEach((b,j)=>b.classList.toggle('active',j===M[sel]));$('info').textContent=describe(M[sel]);
+ $('status').className=errors.length?'bad':'';$('status').textContent=errors.length?'Конфликт рядов в тайлах: '+errors.length+'. Выбери один ряд или запусти подбор.':'✓ Ряды совместимы · '+P.w+' × '+P.h+' · '+used.length+' индексов';
+ $('export').disabled=$('copy').disabled=!!errors.length
+}
+for(let c of [$('src'),$('dst')]){
+ const hit=e=>{let r=c.getBoundingClientRect(),x=Math.floor((e.clientX-r.left)*P.w/r.width),y=Math.floor((e.clientY-r.top)*P.h/r.height),i=raw[y*P.w+x];$('pos').textContent=x+', '+y+' · '+(used.includes(i)?'$'+hex(i)+' → $'+hex(M[i]):'прозрачно');return i};
+ c.onmousemove=hit;c.onclick=e=>{let i=hit(e);if(used.includes(i)){sel=i;render();let b=$('pairs').children[used.indexOf(i)];if($('pairs').scrollHeight>$('pairs').clientHeight)b.scrollIntoView({block:'nearest'})}};
+ c.parentElement.onscroll=()=>{let f=$(c.id==='src'?'dst':'src').parentElement;f.scrollTop=c.parentElement.scrollTop;f.scrollLeft=c.parentElement.scrollLeft}
+}
+$('pal').onmouseleave=()=>$('info').textContent=describe(M[sel]);
+$('undo').onclick=()=>{forward.push(M);M=back.pop();render()};$('redo').onclick=()=>{back.push(M);M=forward.pop();render()};
+$('reset').onclick=()=>change(first);$('auto').onclick=()=>{try{change(suggest(+$('row').value))}catch(e){alert(e.message)}};
+$('mark').onchange=$('grid').onchange=draw;window.onresize=$('zoom').onchange=$('bg').onchange=fit;
+function download(file,data){let a=document.createElement('a');a.download=file;a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)}
+const pairs=()=>used.map(i=>({source:i,target:M[i],sourceHex:'$'+hex(i),targetHex:'$'+hex(M[i]),cram:'$'+hex(P.words[M[i]],4)}));
+$('save').onclick=()=>download(uid+'-project.json',{...P,map:M});
+$('export').onclick=()=>download(uid+'-map.json',{format:'MD-index-map-v1',name:P.name,palette:P.label,width:P.w,height:P.h,indexFNV1a:uid,transparent:P.clear,pairs:pairs()});
+$('copy').onclick=async()=>{let text=[P.name+' / '+P.label+' / '+uid,...pairs().map(a=>a.sourceHex+' → '+a.targetHex+' ('+a.cram+')')].join('\n');try{await navigator.clipboard.writeText(text);$('note').textContent='Таблица скопирована'}catch{$('manual').value=text;$('manual').hidden=false;$('manual').select();$('note').textContent='Нажми Ctrl+C'}};
+$('apply').onclick=()=>{try{
+ let words=$('words').value.trim().split(/[\s,]+/).map(x=>/^\$?[0-9a-f]{1,4}$/i.test(x)?parseInt(x.replace('$',''),16):NaN),bans={};
+ for(let s of $('ban').value.toUpperCase().split(/[\s,]+/).filter(Boolean)){if(!/^[0-3][0-9A-F]$/.test(s))throw Error('Нужны индексы 00…3F');bans[s]='запрещён'}
+ start({...P,label:'Своя палитра',map:null,initial:null,words,bans})
+}catch(e){alert(e.message)}};
+async function png(file){
+ const bytes=new Uint8Array(await file.arrayBuffer()),dv=new DataView(bytes.buffer);
+ if(dv.getUint32(0)!==0x89504e47||dv.getUint32(4)!==0x0d0a1a0a)throw Error('Нужен PNG');
+ let w=dv.getUint32(16),h=dv.getUint32(20),d=bytes[24],colors=[],clear=[],parts=[];
+ if(bytes[25]!==3||bytes[28]||![1,2,4,8].includes(d))throw Error('Нужен индексированный PNG без чересстрочной развёртки');
+ if(w>4096||h>4096||w*h>4194304)throw Error('Изображение слишком велико');
+ for(let i=8;i+12<=bytes.length;){let n=dv.getUint32(i),type=String.fromCharCode(...bytes.slice(i+4,i+8)),b=bytes.subarray(i+8,i+8+n);
+ if(type==='PLTE')for(let j=0;j<n;j+=3)colors.push(Array.from(b.slice(j,j+3)));
+ if(type==='tRNS')b.forEach((v,j)=>{if(v===0)clear.push(j);else if(v!==255)throw Error('Полупрозрачность не поддерживается')});
+ if(type==='IDAT')parts.push(b);i+=n+12;if(type==='IEND')break}
+ let stride=Math.ceil(w*d/8),buf=new Uint8Array((stride+1)*h),len=0,stream=new Blob(parts).stream().pipeThrough(new DecompressionStream('deflate')).getReader();
+ for(;;){let {value,done}=await stream.read();if(done)break;buf.set(value,len);len+=value.length}
+ if(len!==buf.length)throw Error('Повреждены строки PNG');
+ let pixels='',prev=new Uint8Array(stride),k=0;
+ for(let y=0;y<h;y++){let f=buf[k++],line=new Uint8Array(stride);if(f>4)throw Error('Ошибка фильтра PNG');
+ for(let x=0;x<stride;x++){let a=line[x-1]||0,b=prev[x],c=prev[x-1]||0,pa=Math.abs(b-c),pb=Math.abs(a-c),pc=Math.abs(a+b-2*c);
+ line[x]=buf[k++]+[0,a,b,(a+b)>>1,pa<=pb&&pa<=pc?a:pb<=pc?b:c][f]}
+ for(let x=0;x<w;x++)pixels+=String.fromCharCode((line[x*d>>3]>>(8-d-x*d%8))&((1<<d)-1));prev=line}
+ return {w,h,colors,clear,pixels:btoa(pixels),name:file.name,label:P.label,words:P.words,bans:P.bans}
+}
+$('open').onchange=async e=>{try{let f=e.target.files[0];if(!f)return;
+ if(/\.png$/i.test(f.name))start(await png(f));else{let p=JSON.parse(await f.text());
+ if(p.format==='MD-index-map-v1'){if(p.indexFNV1a!==uid||p.width!==P.w||p.height!==P.h||p.pairs.length!==used.length||p.pairs.some(a=>!used.includes(a.source)||!Number.isInteger(a.target)||a.target<0||a.target>=64||locked(a.target)||a.cram!=='$'+hex(P.words[a.target],4))||new Set(p.pairs.map(a=>a.source)).size!==used.length)throw Error('Таблица не подходит к текущему рисунку или палитре');change(Object.fromEntries(p.pairs.map(a=>[a.source,a.target])))}
+ else start(p)}
+ }catch(e){alert(e.message)}finally{e.target.value=''}};
+start(preset||{name:'Пример · открой индексированный PNG',label:'Пример палитры',w:8,h:8,clear:[0],colors:[[0,0,0],[255,255,255],[90,90,90]],pixels:btoa(String.fromCharCode(...Array.from({length:64},(_,i)=>Math.abs(i%8-3.5)+Math.abs((i>>3)-3.5)>4?0:i%8<4?1:2))),words:Array.from({length:64},(_,i)=>((i%8)*2)*[0x111,0x001,0x010,0x100][i>>4]),bans:{}})
+</script></html>
