@@ -1,0 +1,26 @@
+{
+  "sha256": "39ca6d55c1143ec88b9be63b643082db59b2d684b416b2e07dddd819132d710f",
+  "checksum": "0xaaf",
+  "source_fingerprint": "0x1c33c799",
+  "original_sha1": "7a7568e39341b1bb218280ee05c2b37c273317b5",
+  "mapping": {
+    "0": 0,
+    "17": 14,
+    "18": 2,
+    "19": 11,
+    "20": 12,
+    "21": 13,
+    "22": 15,
+    "30": 10,
+    "31": 8
+  },
+  "tower_tiles": 117,
+  "bank_tiles": 160,
+  "ruin_unchanged": true,
+  "profile_verified": true,
+  "matched_pixels": 20480,
+  "emulator_tested": false,
+  "ips_bytes": 177602,
+  "ips_sha256": "d0a0b54837318679b34dc52949c0a3f71f730f55ced8ffa3a0e23214b9ffc74f",
+  "ips_roundtrip": true
+}
