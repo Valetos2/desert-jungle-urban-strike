@@ -1,0 +1,12 @@
+{
+  "tiles_freed": 160,
+  "gs1_actor_frame150": "0xffbb12",
+  "death_distinct_frame_pointers": 7,
+  "turret": [
+    "0x15970c",
+    "0x1594fe",
+    "0x1594ac",
+    "0x1594ac"
+  ],
+  "cards": 12
+}
